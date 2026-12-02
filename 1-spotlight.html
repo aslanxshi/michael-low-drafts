@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Low — Draft 1 · Spotlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400&family=Bodoni+Moda:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="shared.js"></script>
+<style>
+  :root{--ink:#f2f0ec;--dim:#8d8a86;--bg:#030304;--peach:#f3b9a1;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 'Titillium Web',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,90px);mix-blend-mode:difference}
+  .mono{font:400 34px/1 'Bodoni Moda',serif;letter-spacing:-.06em;text-decoration:none}
+  .mono i{font-style:italic;margin-left:-.08em}
+  .hright{display:flex;align-items:center;gap:22px}
+  .soc{display:flex;gap:10px}
+  .soc a{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:600 11px/1 system-ui;text-decoration:none}
+  .burger{width:44px;height:20px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+  .burger span{height:1.5px;background:#fff;display:block}
+  nav.menu{position:fixed;inset:0;z-index:40;background:rgba(3,3,4,.97);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,10vw,180px);opacity:0;pointer-events:none;transition:opacity .5s}
+  nav.menu.open{opacity:1;pointer-events:auto}
+  nav.menu a{font:200 clamp(40px,7vw,96px)/1.08 'Titillium Web';letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#555;transition:color .3s}
+  nav.menu a:hover{color:#fff}
+  nav.menu small{display:block;margin-top:40px;color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+
+  /* spotlight */
+  .stage{position:relative;height:100svh;min-height:560px}
+  .stage .ml-bg{position:absolute;inset:0}
+  .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,62%) var(--y,48%),rgba(0,0,0,0) 0,rgba(0,0,0,.08) 14vmax,rgba(0,0,0,.9) 32vmax,#000 48vmax)}
+  .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,28,.35),rgba(0,0,0,.2) 60%,#030304);mix-blend-mode:multiply;pointer-events:none}
+  .hero-type{position:absolute;left:54%;top:50%;transform:translateY(-38%);z-index:2}
+  .hero-type h1{margin:0;font:200 clamp(54px,8.2vw,150px)/.92 'Titillium Web';letter-spacing:.08em;text-transform:uppercase}
+  .hero-type p{margin:28px 0 0;font-weight:300;letter-spacing:.62em;text-transform:uppercase;font-size:clamp(13px,1.5vw,21px);color:#ddd}
+  .play{display:inline-flex;align-items:center;gap:14px;margin-top:44px;background:none;border:0;color:var(--ink);font:300 13px/1 'Titillium Web';letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:0}
+  .play b{width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-size:12px;transition:.3s}
+  .play:hover b{background:#fff;color:#000}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);z-index:2}
+
+  section{padding:clamp(90px,14vw,190px) clamp(20px,5vw,90px)}
+  .label{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#cfcac4;margin-bottom:clamp(50px,8vw,110px)}
+  .label::before{content:'';width:26px;height:13px;background:var(--peach)}
+  .lead{max-width:760px;margin:0 auto;text-align:center;font-size:clamp(20px,2.2vw,28px);line-height:1.5;font-weight:300}
+
+  .perf{position:relative;height:88svh;min-height:520px;margin:0 calc(-1 * clamp(20px,5vw,90px))}
+  .perf+.perf{margin-top:4px}
+  .perf .ml-bg{position:absolute;inset:0}
+  .perf .meta{position:absolute;left:clamp(20px,5vw,90px);bottom:clamp(30px,7vw,90px);z-index:2;max-width:620px}
+  .perf.r .meta{left:auto;right:clamp(20px,5vw,90px);text-align:right}
+  .perf h3{margin:0;font:200 clamp(34px,5vw,74px)/1 'Titillium Web';letter-spacing:.04em}
+  .perf .sub{margin:14px 0 0;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:#bdb8b2}
+  .quote{max-width:900px;margin:clamp(80px,12vw,160px) auto;text-align:center}
+  .quote q{font:italic 400 clamp(26px,3.4vw,46px)/1.3 'Bodoni Moda',serif;quotes:none}
+  .quote cite{display:block;margin-top:22px;font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+  .more-perf{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .more-perf a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;cursor:pointer}
+  .more-perf a:hover{color:#fff}
+
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .grid4>div{padding:34px 28px 10px 0}
+  .grid4 em{font-style:normal;color:var(--peach);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+  .grid4 h4{margin:14px 0 10px;font:200 32px/1.1 'Titillium Web';letter-spacing:.03em}
+  .grid4 p{margin:0;color:#a9a49e;font-size:15px}
+  .teach-video{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,70px);align-items:center;margin-top:clamp(70px,10vw,140px)}
+  .tv{aspect-ratio:16/9;cursor:pointer;position:relative}
+  .tv::after{content:'▶';position:absolute;inset:auto auto 18px 20px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:12px}
+  .voices{position:relative;min-height:150px}
+  .voices blockquote{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s}
+  .voices blockquote.on{opacity:1}
+  .voices p{margin:0;font:italic 400 clamp(20px,2vw,28px)/1.4 'Bodoni Moda',serif}
+  .voices footer{margin-top:16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:end;padding-bottom:70px;border-bottom:1px solid var(--line)}
+  .feature h3{margin:0;font:200 clamp(40px,5.4vw,86px)/1 'Titillium Web';letter-spacing:.02em}
+  .feature p{margin:0;color:#b5b0aa}
+  .list a{display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,color .3s;color:#cfcac4}
+  .list a:hover{padding-left:16px;color:#fff}
+  .list span{color:var(--dim);font-size:13px;letter-spacing:.2em}
+  .list b{font:300 clamp(20px,2.2vw,30px)/1.2 'Titillium Web'}
+  .list i{font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+  .about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,110px);align-items:center}
+  .portrait{aspect-ratio:4/5;background:url() center 20%/cover;filter:grayscale(1) contrast(1.05);position:relative}
+  .portrait::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 55% 35%,transparent 25%,rgba(3,3,4,.85) 75%)}
+  .about p{color:#c9c4be}
+  .btn{display:inline-block;margin-top:24px;padding:16px 28px;border:1px solid rgba(255,255,255,.35);text-decoration:none;font-size:12px;letter-spacing:.3em;text-transform:uppercase;transition:.3s}
+  .btn:hover{background:#fff;color:#000}
+
+  .contact{text-align:center}
+  .contact a.big{font:200 clamp(30px,6vw,96px)/1 'Titillium Web';letter-spacing:.02em;text-decoration:none;display:inline-block;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .contact .row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-top:44px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+  .contact .row a{text-decoration:none}
+  .contact .row a:hover{color:#fff}
+  footer.site{display:flex;justify-content:space-between;padding:30px clamp(20px,5vw,90px);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5d5a57;border-top:1px solid var(--line)}
+  footer.site a{text-decoration:none}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero-type{left:8%;right:8%;top:auto;bottom:16%;transform:none}
+    .hero-type p{letter-spacing:.4em}
+    .grid4{grid-template-columns:1fr}
+    .contact a.big{font-size:7.6vw}
+    .teach-video,.feature,.about{grid-template-columns:1fr}
+    .list a{grid-template-columns:60px 1fr}
+    .list i{display:none}
+    .soc{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="mono" href="#top">M<i>L</i></a>
+  <div class="hright">
+    <div class="soc"><a href="https://www.youtube.com/channel/UCCcDtc5tlwt8qSkf2plt4xQ" target="_blank" title="YouTube">▶</a><a href="https://www.instagram.com/majorlymusical/" target="_blank" title="Instagram">IG</a></div>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('nav.menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="menu" onclick="this.classList.remove('open')">
+  <a href="#pianist">Pianist</a><a href="#educator">Educator</a><a href="#perspectives">Perspectives</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <small>Archive · Full CV · Press</small>
+</nav>
+
+<div class="stage" id="top">
+  <div id="heroVideo"></div>
+  <div class="tint"></div>
+  <div class="spot" id="spot"></div>
+  <div class="hero-type">
+    <h1>Michael<br>Low</h1>
+    <p>Pianist</p>
+    <button class="play" data-play="profile"><b>▶</b>Artist profile · 4:07</button>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</div>
+
+<section>
+  <div class="label">About me</div>
+  <p class="lead reveal" id="statement"></p>
+</section>
+
+<section id="pianist" style="padding-top:0">
+  <div class="label">Pianist</div>
+  <div class="perf" data-v="obermann"><div class="spot"></div><div class="meta reveal"><h3>Vallée d’Obermann</h3><p class="sub">Liszt · S.160 · 15:31</p><button class="play" data-play="obermann"><b>▶</b>Full performance</button></div></div>
+  <div class="quote reveal"><q id="pq"></q><cite id="pqa"></cite></div>
+  <div class="perf r" data-v="ballade"><div class="spot"></div><div class="meta reveal"><h3>Ballade No. 2<br>in B minor</h3><p class="sub">Liszt · S.171 · 15:01</p><button class="play" data-play="ballade"><b>▶</b>Full performance</button></div></div>
+  <div class="more-perf" style="margin-top:70px">
+    <a data-play="dover">Hofmeyr — Dover Beach</a><a data-play="piejesu">Hofmeyr — Pie Jesu</a><a href="#" id="liebestod">Wagner/Liszt — Isolde’s Liebestod ♪</a>
+  </div>
+</section>
+
+<section id="educator">
+  <div class="label">Educator</div>
+  <div class="grid4" id="teach"></div>
+  <div class="teach-video">
+    <div class="tv" id="tv" data-play="anxiety"></div>
+    <div>
+      <p style="margin:0 0 30px;color:var(--dim);font-size:12px;letter-spacing:.3em;text-transform:uppercase">Students &amp; colleagues</p>
+      <div class="voices" id="voices"></div>
+    </div>
+  </div>
+</section>
+
+<section id="perspectives">
+  <div class="label">Perspectives</div>
+  <div class="feature reveal">
+    <h3>Taking Inspiration from Great Pianists</h3>
+    <p>What can we really learn by listening to the masters — and what should we leave with them? <br><a class="btn" href="#">Read the essay</a></p>
+  </div>
+  <div class="list" id="writing"></div>
+</section>
+
+<section id="about">
+  <div class="label">About</div>
+  <div class="about">
+    <div class="portrait" id="portrait"></div>
+    <div class="reveal"><p id="bio1" style="font-size:20px;color:var(--ink)"></p><p id="bio2"></p><a class="btn" href="#">Full CV</a></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="label" style="justify-content:center">Contact</div>
+  <a class="big" href="mailto:michael@michaellow.co.za">michael@michaellow.co.za</a>
+  <div class="row"><a href="https://wa.me/27726235574">WhatsApp +27 72 623 5574</a><a href="https://www.youtube.com/channel/UCCcDtc5tlwt8qSkf2plt4xQ">YouTube</a><a href="https://www.instagram.com/majorlymusical/">Instagram</a><a href="https://www.facebook.com/majorlymusical">Facebook</a></div>
+</section>
+<footer class="site"><span>© Michael Low · Cape Town</span><a href="#">Archive →</a></footer>
+<a class="draft-tag" href="index.html">Draft 1 · Spotlight</a>
+
+<script>
+const D = ML.data;
+ML.bg(document.getElementById('heroVideo'), 'profile').style.cssText = 'position:absolute;inset:0';
+document.querySelectorAll('.perf').forEach(p => { const d = document.createElement('div'); p.prepend(d); ML.bg(d, p.dataset.v); });
+ML.bg(document.getElementById('tv'), 'anxiety', { thumb: 'hqdefault' });
+document.getElementById('statement').textContent = D.statement;
+document.getElementById('pq').textContent = '“' + D.pressQuote.q + '”';
+document.getElementById('pqa').textContent = D.pressQuote.a + ' — ' + D.pressQuote.r;
+document.getElementById('teach').innerHTML = D.teaching.map(t => `<div class="reveal"><em>${t.k}</em><h4>${t.t}</h4><p>${t.d}</p></div>`).join('');
+document.getElementById('voices').innerHTML = D.voices.map((v, i) => `<blockquote class="${i ? '' : 'on'}"><p>“${v.q}”</p><footer>${v.a} · ${v.r}</footer></blockquote>`).join('');
+document.getElementById('writing').innerHTML = D.writing.filter(w => !w.featured).map(w => `<a href="${w.href}" target="_blank"><span>${w.y}</span><b>${w.t}</b><i>${w.where}</i></a>`).join('') + `<a href="#"><span>+${D.archive.length}</span><b>More in the archive</b><i>All writing</i></a>`;
+document.getElementById('portrait').style.backgroundImage = `url(${D.portrait})`;
+document.getElementById('bio1').textContent = D.bioShort;
+document.getElementById('bio2').textContent = D.bioMore;
+
+// rotating voices
+let vi = 0; const vs = document.querySelectorAll('.voices blockquote');
+setInterval(() => { vs[vi].classList.remove('on'); vi = (vi + 1) % vs.length; vs[vi].classList.add('on'); }, 5200);
+
+// audio
+const au = new Audio(D.audio.src); const lb = document.getElementById('liebestod');
+lb.onclick = e => { e.preventDefault(); au.paused ? au.play() : au.pause(); lb.textContent = 'Wagner/Liszt — Isolde’s Liebestod ' + (au.paused ? '♪' : '❚❚'); };
+
+// spotlight follows the pointer (drifts on touch screens)
+const spots = [...document.querySelectorAll('.spot')];
+let tx = 62, ty = 48, x = 62, y = 48, touch = matchMedia('(hover:none)').matches, t0 = performance.now();
+addEventListener('pointermove', e => { if (touch) return; const r = spots[0].getBoundingClientRect(); tx = e.clientX / innerWidth * 100; ty = (e.clientY) / innerHeight * 100; });
+(function loop(t) {
+  if (touch) { tx = 55 + Math.sin((t - t0) / 3200) * 18; ty = 45 + Math.cos((t - t0) / 4100) * 10; }
+  x += (tx - x) * .06; y += (ty - y) * .06;
+  spots.forEach(s => { s.style.setProperty('--x', x + '%'); s.style.setProperty('--y', y + '%'); });
+  requestAnimationFrame(loop);
+})(t0);
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

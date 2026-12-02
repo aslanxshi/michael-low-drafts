@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Low — Draft 5 · Sound &amp; Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
+<script src="shared.js"></script>
+<style>
+  :root{--bg:#04070b;--ink:#e9eef3;--dim:#7c8894;--blue:#6f9ccc;--peach:#f3b9a1;--line:rgba(233,238,243,.12)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 'Outfit',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .layout{display:grid;grid-template-columns:1fr 1fr}
+
+  /* left: the stage — always sound & image */
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+  .stage .layer{position:absolute;inset:0;opacity:0;transition:opacity 1.1s}
+  .stage .layer.on{opacity:1}
+  .stage .layer>div{position:absolute;inset:0}
+  .stage .light{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 46% 40% at 55% 52%,rgba(0,0,0,0) 0,rgba(4,7,11,.25) 45%,rgba(4,7,11,.92) 85%,#04070b 100%)}
+  .stage .cool{position:absolute;inset:0;z-index:2;pointer-events:none;background:#1c3c66;mix-blend-mode:soft-light;opacity:.55}
+  .stage .name{position:absolute;left:clamp(20px,3vw,48px);top:26px;z-index:3;font:200 15px/1 'Outfit';letter-spacing:.42em;text-transform:uppercase}
+  .stage .now{position:absolute;left:clamp(20px,3vw,48px);right:clamp(20px,3vw,48px);bottom:28px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#b7c3cf}
+  .stage .now button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px}
+  .stage .now button b{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:11px;transition:.3s}
+  .stage .now button:hover b{background:#fff;color:#000}
+
+  /* right: words */
+  .words{padding:0 clamp(24px,5vw,96px)}
+  .blk{min-height:100svh;padding:clamp(90px,16vh,160px) 0 80px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line)}
+  .lbl{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:34px}
+  .lbl::before{content:'';width:22px;height:11px;background:var(--peach)}
+  h1{margin:0;font:200 clamp(60px,8vw,140px)/.9 'Outfit';letter-spacing:.06em;text-transform:uppercase}
+  .roles{margin:26px 0 0;letter-spacing:.55em;text-transform:uppercase;font-size:14px;color:#c9d3dc}
+  h2{margin:0 0 26px;font:200 clamp(40px,4.4vw,72px)/1 'Outfit';letter-spacing:.02em}
+  .serif{font:300 clamp(22px,2vw,30px)/1.4 'Newsreader',serif}
+  .serif i{color:var(--blue)}
+  p{color:#bfc8d1}
+  .pieces{margin-top:20px;border-top:1px solid var(--line)}
+  .pieces a{display:grid;grid-template-columns:1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer;transition:padding .3s}
+  .pieces a:hover,.pieces a.on{padding-left:14px}
+  .pieces a.on b{color:var(--blue)}
+  .pieces b{font:300 22px/1.2 'Outfit'}
+  .pieces span{color:var(--dim);font-size:14px}
+  .pieces small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+  .teach{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin:10px 0 40px}
+  .teach b{display:block;font:300 22px/1.2 'Outfit';margin-bottom:4px}
+  .teach p{margin:0;font-size:15px}
+  blockquote{margin:0;padding-left:22px;border-left:1px solid var(--blue)}
+  blockquote p{margin:0}
+  blockquote footer{margin-top:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .feat{display:block;text-decoration:none;font:300 clamp(30px,3.2vw,50px)/1.1 'Newsreader',serif;font-style:italic;margin-bottom:26px}
+  .feat:hover{color:var(--blue)}
+  .btn{display:inline-block;margin:26px 14px 0 0;padding:14px 24px;border:1px solid rgba(255,255,255,.3);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+  .btn:hover{background:#fff;color:#000}
+  .mail{font:200 clamp(30px,3.4vw,54px)/1.1 'Outfit';text-decoration:none;word-break:break-all}
+
+  @media (max-width:900px){
+    .layout{display:block}
+    .stage{height:46svh;z-index:5}
+    .stage .now{bottom:14px}
+    .blk{min-height:0;padding:70px 0 60px}
+    .teach{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="stage" id="stage">
+    <div class="light"></div><div class="cool"></div>
+    <div class="name">Michael Low</div>
+    <div class="now"><span id="nowt">Artist profile</span><button id="nowb" data-play="profile"><b>▶</b>Watch</button></div>
+  </aside>
+
+  <main class="words">
+    <section class="blk" data-v="profile" data-cap="Artist profile · 4:07">
+      <h1>Michael<br>Low</h1>
+      <p class="roles">Pianist · Educator</p>
+      <p class="serif" style="margin-top:60px" id="statement"></p>
+    </section>
+
+    <section class="blk" data-v="obermann" data-cap="Vallée d’Obermann · 15:31">
+      <div class="lbl">Pianist</div>
+      <h2>Liszt, in silence and in sound</h2>
+      <p class="serif">“He really savours the drama of silence as well as that of sound.”<br><small style="font:300 12px 'Outfit';letter-spacing:.2em;text-transform:uppercase;color:var(--dim)">Frances Wilson, The Cross-Eyed Pianist</small></p>
+      <div class="pieces" id="pieces"></div>
+    </section>
+
+    <section class="blk" data-v="teaching" data-cap="Lecture · Performance anxiety · 35:18">
+      <div class="lbl">Educator</div>
+      <h2>Beyond the notes</h2>
+      <div class="teach" id="teach"></div>
+      <blockquote><p class="serif" style="font-size:22px">“What Michael has shown me is that music must be expressed by what you have experienced in life.”</p><footer>Allan Chen · Composer</footer></blockquote>
+    </section>
+
+    <section class="blk" data-v="lisztTalk" data-cap="Talk · Franz Liszt · 14:54">
+      <div class="lbl">Perspectives</div>
+      <a class="feat" href="#">Taking Inspiration from Great Pianists →</a>
+      <div class="pieces" id="writing"></div>
+    </section>
+
+    <section class="blk" data-v="portrait" data-cap="Cape Town">
+      <div class="lbl">About</div>
+      <p class="serif" id="bio1"></p>
+      <p id="bio2"></p>
+      <div><a class="btn" href="#">Full CV</a><a class="btn" href="#">Archive</a></div>
+    </section>
+
+    <section class="blk" data-v="dover" data-cap="Hofmeyr · Dover Beach · 8:42">
+      <div class="lbl">Contact</div>
+      <a class="mail" href="mailto:michael@michaellow.co.za">michael@michaellow.co.za</a>
+      <p style="margin-top:30px"><a href="https://wa.me/27726235574">WhatsApp +27 72 623 5574</a><br><a href="https://www.youtube.com/channel/UCCcDtc5tlwt8qSkf2plt4xQ">YouTube</a> · <a href="https://www.instagram.com/majorlymusical/">Instagram</a> · <a href="https://www.facebook.com/majorlymusical">Facebook</a></p>
+    </section>
+  </main>
+</div>
+<a class="draft-tag" href="index.html">Draft 5 · Sound &amp; Word</a>
+
+<script>
+const D = ML.data, V = D.videos;
+document.getElementById('statement').innerHTML = 'A pianist who teaches. <i>A teacher who still performs.</i> A writer who asks the questions most musicians keep to themselves.';
+document.getElementById('pieces').innerHTML = [['obermann', 'Vallée d’Obermann', 'Liszt · S.160', '15:31'], ['ballade', 'Ballade No. 2 in B minor', 'Liszt · S.171', '15:01'], ['dover', 'Dover Beach', 'Hofmeyr · with Robin Botha', '8:42'], ['piejesu', 'Pie Jesu', 'Hofmeyr · with Robin Botha', '3:01']]
+  .map(([k, t, s, l]) => `<a data-show="${k}" data-cap="${t} · ${l}"><div><b>${t}</b><small>${s}</small></div><span>${l} ▶</span></a>`).join('');
+document.getElementById('teach').innerHTML = D.teaching.map(t => `<div><b>${t.t}</b><p>${t.d}</p></div>`).join('');
+document.getElementById('writing').innerHTML = D.writing.filter(w => !w.featured).map(w => `<a href="${w.href}" target="_blank"><div><b>${w.t}</b><small>${w.where}</small></div><span>${w.y}</span></a>`).join('') + `<a href="#"><div><b>The archive</b><small>${D.archive.length} more pieces, interviews and press</small></div><span>→</span></a>`;
+document.getElementById('bio1').textContent = D.bioShort;
+document.getElementById('bio2').textContent = D.bioMore;
+
+const stage = document.getElementById('stage'), layers = {};
+let cur = null;
+function show(k, cap) {
+  document.getElementById('nowt').textContent = cap || '';
+  const b = document.getElementById('nowb'); b.dataset.play = k === 'teaching' ? 'anxiety' : k; b.style.visibility = k === 'portrait' ? 'hidden' : '';
+  if (k === cur) return; cur = k;
+  if (!layers[k]) {
+    const l = document.createElement('div'); l.className = 'layer'; const v = document.createElement('div'); l.appendChild(v);
+    stage.insertBefore(l, stage.firstChild);
+    if (k === 'portrait') v.style.cssText = `background:url(${D.portrait}) 60% 22%/cover;filter:grayscale(1)`; else ML.bg(v, k);
+    layers[k] = l;
+  }
+  requestAnimationFrame(() => Object.entries(layers).forEach(([kk, l]) => {
+    const on = kk === k; l.classList.toggle('on', on);
+    const p = l.querySelector('.ml-bg')?._player; try { on ? p?.playVideo() : p?.pauseVideo(); } catch (_) {}
+  }));
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(e.target.dataset.v, e.target.dataset.cap); }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('.blk').forEach(b => io.observe(b));
+show('profile', 'Artist profile · 4:07');
+
+// pieces: hover previews on the stage, click opens the full performance
+document.addEventListener('pointerover', e => { const a = e.target.closest('[data-show]'); if (a && matchMedia('(hover:hover)').matches) { document.querySelectorAll('[data-show]').forEach(x => x.classList.toggle('on', x === a)); show(a.dataset.show, a.dataset.cap); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-show]'); if (a) ML.open(a.dataset.show); });
+</script>
+</body>
+</html>

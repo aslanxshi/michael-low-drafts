@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Low — Draft 4 · Chapters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="shared.js"></script>
+<style>
+  :root{--ink:#f4f3f0;--dim:rgba(244,243,240,.55);--line:rgba(244,243,240,.18)}
+  *{box-sizing:border-box}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{margin:0;background:#000;color:var(--ink);font:300 16px/1.55 'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+  .ch{position:relative;height:100svh;scroll-snap-align:start;overflow:hidden;display:flex;align-items:flex-end}
+  .ch .vid{position:absolute;inset:0}
+  .ch .ml-bg{position:absolute;inset:0}
+  .ch::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.05) 55%,rgba(0,0,0,.35));pointer-events:none}
+  .ch .txt{position:relative;z-index:2;padding:0 clamp(20px,6vw,110px) clamp(70px,12vh,130px) clamp(20px,16vw,300px);width:100%}
+  .ch h2{margin:10px 0 0;font:300 clamp(46px,8vw,140px)/.9 'Space Grotesk';letter-spacing:-.045em}
+  .ch p.s{max-width:560px;margin:20px 0 0;color:var(--dim);font-size:clamp(15px,1.3vw,18px)}
+  .act{display:inline-flex;gap:10px;align-items:center;margin-top:28px;padding:12px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(0,0,0,.25);backdrop-filter:blur(8px);cursor:pointer;color:var(--ink);text-decoration:none}
+  .act:hover{background:var(--ink);color:#000}
+
+  /* timeline rail */
+  .rail{position:fixed;left:clamp(14px,3vw,46px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px}
+  .rail a{display:flex;gap:12px;align-items:center;text-decoration:none;opacity:.4;transition:opacity .3s}
+  .rail a i{width:18px;height:1px;background:var(--ink);transition:width .4s}
+  .rail a.on{opacity:1}.rail a.on i{width:44px}
+  .rail a span{white-space:nowrap}
+  .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(14px,3vw,46px)}
+  .top b{font-weight:500;letter-spacing:-.01em;font-size:17px}
+  .snd{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center}
+  .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+  .eq i{width:2px;background:var(--ink);height:3px;transition:height .2s}
+  .snd.on .eq i{animation:eq .9s infinite ease-in-out alternate}
+  .snd.on .eq i:nth-child(2){animation-delay:-.3s}.snd.on .eq i:nth-child(3){animation-delay:-.6s}.snd.on .eq i:nth-child(4){animation-delay:-.15s}
+  @keyframes eq{from{height:2px}to{height:12px}}
+
+  /* text-led chapters */
+  .plain{background:#0b0b0b}
+  .plain::after{display:none}
+  .plain .txt{padding-top:120px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+  .tgrid div{border-top:1px solid var(--line);padding-top:14px}
+  .tgrid b{font-weight:400;font-size:20px}
+  .tgrid p{margin:6px 0 0;color:var(--dim);font-size:14px}
+  .wr{margin-top:30px;border-top:1px solid var(--line)}
+  .wr a{display:grid;grid-template-columns:70px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+  .wr a b{font-weight:400;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.01em}
+  .wr a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .feat{font:300 clamp(34px,4.6vw,72px)/1 'Space Grotesk';letter-spacing:-.04em;text-decoration:none;display:block;margin-top:8px}
+  .feat:hover{font-style:italic}
+  .quote{max-width:820px;font:300 clamp(22px,2.4vw,34px)/1.25 'Space Grotesk';letter-spacing:-.02em;margin:34px 0 0}
+
+  @media (max-width:820px){
+    .rail{left:auto;right:10px;gap:10px}
+    .rail a span{display:none}
+    .rail a.on i{width:26px}
+    .ch .txt{padding-left:20px;padding-right:48px}
+    .tgrid{grid-template-columns:1fr 1fr}
+    .wr a{grid-template-columns:1fr}
+    .wr a .mono{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="top"><b>Michael Low</b><button class="snd mono" id="snd"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sndt">Sound off</span></button></div>
+<nav class="rail mono" id="rail"></nav>
+
+<section class="ch" data-v="profile" data-name="Artist" id="c1">
+  <div class="txt"><span class="mono">01 — Artist</span><h2>Michael Low</h2><p class="s">Pianist and educator. Cape Town.</p><a class="act mono" data-play="profile">▶ Artist profile · 4:07</a></div>
+</section>
+<section class="ch" data-v="obermann" data-name="Obermann" id="c2">
+  <div class="txt"><span class="mono">02 — Pianist · Liszt, S.160</span><h2>Vallée<br>d’Obermann</h2><p class="s" id="pq"></p><a class="act mono" data-play="obermann">▶ Full performance · 15:31</a></div>
+</section>
+<section class="ch" data-v="ballade" data-name="Ballade" id="c3">
+  <div class="txt"><span class="mono">03 — Pianist · Liszt, S.171</span><h2>Ballade No. 2<br>in B minor</h2><p class="s">Recorded for the Lockdown Liszt Project, 2021.</p><a class="act mono" data-play="ballade">▶ Full performance · 15:01</a> <a class="act mono" data-play="dover">Hofmeyr · Dover Beach</a></div>
+</section>
+<section class="ch" data-v="teaching" data-name="Educator" id="c4">
+  <div class="txt"><span class="mono">04 — Educator</span><h2>Teaching</h2><div class="tgrid" id="teach"></div><a class="act mono" data-play="anxiety">▶ Lecture · Performance anxiety · 35:18</a></div>
+</section>
+<section class="ch plain" data-name="Perspectives" id="c5">
+  <div class="txt"><span class="mono">05 — Perspectives</span><a class="feat" href="#">Taking Inspiration<br>from Great Pianists →</a><div class="wr" id="wr"></div></div>
+</section>
+<section class="ch" data-v="portrait" data-name="About" id="c6">
+  <div class="txt"><span class="mono">06 — About</span><p class="quote" id="bio"></p><a class="act mono" href="#">Full CV</a> <a class="act mono" href="#">Archive</a></div>
+</section>
+<section class="ch plain" data-name="Contact" id="c7">
+  <div class="txt"><span class="mono">07 — Contact</span><a class="feat" href="mailto:michael@michaellow.co.za">michael@<br>michaellow.co.za</a>
+    <p class="s"><a href="https://wa.me/27726235574">WhatsApp +27 72 623 5574</a> · <a href="https://www.youtube.com/channel/UCCcDtc5tlwt8qSkf2plt4xQ">YouTube</a> · <a href="https://www.instagram.com/majorlymusical/">Instagram</a> · <a href="https://www.facebook.com/majorlymusical">Facebook</a></p>
+    <p class="quote" style="color:var(--dim)">“${''}</p></div>
+</section>
+<a class="draft-tag" href="index.html">Draft 4 · Chapters</a>
+
+<script>
+const D = ML.data;
+document.getElementById('pq').textContent = '“' + D.pressQuote.q + '” — ' + D.pressQuote.a;
+document.getElementById('teach').innerHTML = D.teaching.map(t => `<div><b>${t.t}</b><p>${t.d}</p></div>`).join('');
+document.getElementById('wr').innerHTML = D.writing.filter(w => !w.featured).map(w => `<a href="${w.href}" target="_blank"><span class="mono">${w.y}</span><b>${w.t}</b><span class="mono">${w.where}</span></a>`).join('') + `<a href="#"><span class="mono">+${D.archive.length}</span><b>The full archive</b><span class="mono">All</span></a>`;
+document.getElementById('bio').textContent = D.bioShort;
+document.querySelector('#c7 .quote').textContent = '“' + D.voices[0].q + '” — ' + D.voices[0].a;
+
+const chs = [...document.querySelectorAll('.ch')];
+const rail = document.getElementById('rail');
+rail.innerHTML = chs.map((c, i) => `<a href="#${c.id}"><i></i><span>0${i + 1} ${c.dataset.name}</span></a>`).join('');
+const dots = [...rail.children];
+let sound = false, active = null;
+
+function ensure(c) {
+  if (c._made || !c.dataset.v) return; c._made = true;
+  const v = document.createElement('div'); v.className = 'vid'; c.prepend(v);
+  if (c.dataset.v === 'portrait') v.style.cssText = `position:absolute;inset:0;background:url(${D.portrait}) 70% 20%/cover;filter:grayscale(1)`;
+  else ML.bg(v, c.dataset.v);
+}
+function player(c) { return c.querySelector('.ml-bg')?._player; }
+function setActive(c) {
+  active = c;
+  dots.forEach((d, i) => d.classList.toggle('on', chs[i] === c));
+  chs.forEach(x => { const p = player(x); if (!p || !p.mute) return; try { if (x === c) { p.playVideo(); sound ? p.unMute() : p.mute(); } else { p.mute(); p.pauseVideo(); } } catch (_) {} });
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { ensure(e.target); const n = chs[chs.indexOf(e.target) + 1]; n && ensure(n); }
+  if (e.intersectionRatio > .6) setActive(e.target);
+}), { threshold: [0, .6] });
+chs.forEach(c => io.observe(c));
+ensure(chs[0]);
+
+document.getElementById('snd').onclick = () => {
+  sound = !sound;
+  document.getElementById('snd').classList.toggle('on', sound);
+  document.getElementById('sndt').textContent = sound ? 'Sound on' : 'Sound off';
+  active && setActive(active);
+};
+</script>
+</body>
+</html>
