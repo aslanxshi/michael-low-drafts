@@ -17,10 +17,9 @@
   .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 
   .ch{position:relative;height:100svh;scroll-snap-align:start;overflow:hidden;display:flex;align-items:flex-end}
-  .ch .vid{position:absolute;inset:0}
-  .ch .ml-bg{position:absolute;inset:0}
-  /* the artist profile has subtitles burned in — push them below the frame */
-  .ch.talk .ml-bg-frame iframe{transform:translate(-50%,-40%) scale(1.36)}
+  .ch .vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;background:#000}
+  /* the artist profile has subtitles burned into the film — let the bottom band fall below the screen */
+  .ch.talk .vid{height:118%;object-position:50% 0}
   .ch::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.05) 55%,rgba(0,0,0,.35));pointer-events:none}
   .ch .txt{position:relative;z-index:2;padding:0 clamp(20px,6vw,110px) clamp(70px,12vh,130px) clamp(20px,16vw,300px);width:100%}
   .ch h2{margin:10px 0 0;font:300 clamp(46px,8vw,140px)/.9 'Space Grotesk';letter-spacing:-.045em}
@@ -123,17 +122,12 @@
     <p class="s"><a href="https://wa.me/27726235574">WhatsApp +27 72 623 5574</a> · <a href="https://www.youtube.com/channel/UCCcDtc5tlwt8qSkf2plt4xQ">YouTube</a> · <a href="https://www.instagram.com/majorlymusical/">Instagram</a> · <a href="https://www.facebook.com/majorlymusical">Facebook</a></p>
     <p class="quote" style="color:var(--dim)" id="cq"></p></div>
 </section>
-<a class="draft-tag" href="index.html">Main version · all drafts</a>
+<a class="draft-tag" href="index.html">All drafts</a>
 
 <script>
 const D = ML.data, V = D.videos;
-// background excerpts chosen by Michael (seconds)
-const CUT = {
-  artist:   { ...V.profile,  from: 187, to: 202 },   // Artist profile 3:07–3:22
-  ballade:  { ...V.ballade,  from: 294, to: 380 },   // Ballade 4:54–6:20
-  obermann: { ...V.obermann, from: 433, to: 533 },   // Obermann 7:13–8:53
-  educator: { ...V.profile,  thumb: 'maxresdefault', from: 151, to: 185 },   // Artist profile 2:31–3:05
-};
+// background excerpts chosen by Michael, cut from his original files (media/<key>.mp4 + poster .jpg):
+//   artist — Artist profile 3:07–3:22 · ballade — 4:54–6:20 · obermann — 7:13–8:53 · educator — Artist profile 2:31–3:05
 // Perspectives — links go to the original publication
 const ARTICLES = [
   ['The Pianist and the Critic', '2024', 'No Dead Guys', 'https://www.nodeadguys.com/a-piano-blog/the-pianist-and-the-critic-a-guest-post-by-dr-michael-low'],
@@ -158,22 +152,22 @@ let sound = false, active = null;
 
 function ensure(c) {
   if (c._made || !c.dataset.v) return; c._made = true;
-  const v = document.createElement('div'); v.className = 'vid'; c.prepend(v);
-  const cut = CUT[c.dataset.v];
-  // loop before YouTube reaches its own end — at "ended" it flashes a big play button
-  ML.bg(v, { ...cut, to: cut.to + 20 });
+  const k = c.dataset.v, v = document.createElement('video');
+  v.className = 'vid'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  v.poster = `media/${k}.jpg`; v.src = `media/${k}.mp4`;
+  c.prepend(v);
 }
-setInterval(() => {
-  const p = active && player(active), cut = active && CUT[active.dataset.v];
-  if (!p || !cut || !p.getCurrentTime) return;
-  try { const t = p.getCurrentTime(); if (t >= cut.to - .3 || t < cut.from - 2) p.seekTo(cut.from, true); } catch (_) {}
-}, 250);
-function player(c) { return c.querySelector('.ml-bg')?._player; }
+function player(c) { return c.querySelector('video.vid'); }
 function setActive(c) {
   active = c;
   if (c.classList.contains('inter')) c.classList.add('seen');
   dots.forEach((d, i) => d.classList.toggle('on', named[i] === c));
-  chs.forEach(x => { const p = player(x); if (!p || !p.mute) return; try { if (x === c) { p.playVideo(); sound ? p.unMute() : p.mute(); } else { p.mute(); p.pauseVideo(); } } catch (_) {} });
+  chs.forEach(x => {
+    const v = player(x); if (!v) return;
+    if (x === c) { v.muted = !sound; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+    else { v.muted = true; v.pause(); }
+  });
 }
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { ensure(e.target); const i = chs.indexOf(e.target); [chs[i + 1], chs[i + 2]].forEach(n => n && ensure(n)); }
