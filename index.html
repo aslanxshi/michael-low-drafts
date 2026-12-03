@@ -21,6 +21,15 @@
   a.d h2{margin:16px 0 6px;font:400 30px/1.1 'Instrument Serif',serif}
   a.d p{margin:0;color:#9a9a9a}
   a.d em{display:block;margin-top:10px;font-style:normal;font-size:12px;color:#d9a58d}
+  .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;text-decoration:none;color:inherit;margin-bottom:90px}
+  .main .th{aspect-ratio:16/9;filter:none}
+  .main .th span{font-size:15px;font-family:'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#d9a58d;color:#000;padding:7px 10px;left:18px;top:16px}
+  .main h2{margin:0 0 10px;font:400 clamp(44px,5vw,80px)/.95 'Instrument Serif',serif}
+  .main p{margin:0;color:#a8a8a8;max-width:460px}
+  .main b.go{display:inline-block;margin-top:24px;font-weight:400;border:1px solid #555;border-radius:99px;padding:11px 18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .main:hover b.go{background:#eee;color:#000}
+  .sub{margin:0 0 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#777}
+  @media (max-width:820px){.main{grid-template-columns:1fr;gap:20px}}
   .notes{margin-top:80px;max-width:760px;color:#9a9a9a;border-top:1px solid #222;padding-top:30px}
   .notes b{color:#ddd;font-weight:500}
 </style>
@@ -30,6 +39,12 @@
 <p style="margin:18px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9a58d">Design drafts for review — not the official site</p>
 <p class="intro">Five drafts of one idea — <b style="color:#eee;font-weight:500">“This is Michael Low.”</b> The same material each time, curated from michaellow.co.za and the YouTube channel: the artist profile, Obermann, the B-minor Ballade, teaching, a handful of essays, one portrait. Everything else waits in an archive.</p>
 
+<a class="main" href="4-chapters.html">
+  <div class="th" style="background-image:url(https://i.ytimg.com/vi/yCuW8uwWgX0/maxresdefault.jpg)"><span>Main version</span></div>
+  <div><h2>Chapters</h2><p>The direction Michael chose — now the working version of the site, revised with his notes: Artist, Ballade, Obermann, Educator, Perspectives, Contact, with the four lines between the first and second reel.</p><b class="go">Open the site →</b></div>
+</a>
+
+<p class="sub">The five original directions</p>
 <div class="grid">
   <a class="d" href="1-spotlight.html"><div class="th" style="background-image:url(https://i.ytimg.com/vi/ui7lL9X_Na0/maxres2.jpg)"><span>1</span></div><h2>Spotlight</h2><p>Closest to the references. Dark room, a pool of light that follows the cursor across the films. Classic vertical scroll, very little text.</p><em>Desktop · tablet · phone — same layout, light drifts by itself on touch</em></a>
   <a class="d" href="2-horizontal.html"><div class="th" style="background-image:url(https://i.ytimg.com/vi/xK0SOur7scI/maxresdefault.jpg)"><span>2</span></div><h2>Recital</h2><p>The site as a programme in six movements. You scroll down — the page travels sideways. A progress line at the bottom works like a timeline.</p><em>Horizontal on computers; on phones it becomes a vertical story</em></a>
@@ -39,7 +54,7 @@
 </div>
 
 <div class="notes">
-  <p><b>Placeholders to settle together.</b> The 30–60-second excerpts (which moment of each film), the link and summary for “Taking Inspiration from Great Pianists”, the CV PDF, and whether the WPTA entry should say “jury”. The collage photos from the current site are kept for the archive, not the main experience.</p>
+  <p><b>Next on the main version.</b> The background excerpts still play from YouTube; once Michael’s original files arrive they will be cut to the same moments and served from the site itself — sharper, faster, and without the subtitles burned into the artist profile. A concise biography can be added later if wanted.</p>
 </div>
 </body>
 </html>
