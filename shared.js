@@ -20,8 +20,8 @@
       ballade:  { id: 'yCuW8uwWgX0', title: 'Ballade No. 2 in B minor, S.171', sub: 'Franz Liszt', len: '15:01', from: 300, to: 355 },
       obTrailer:{ id: 'LoGcTIwNRds', title: 'Vallée d’Obermann — trailer', len: '2:06', from: 0, to: 60 },
       baTrailer:{ id: 'od6frh2fSao', title: 'Ballade No. 2 — trailer', len: '1:48', from: 0, to: 60 },
-      anxiety:  { id: 'u7Fegk_YsOA', title: 'Performance Anxiety — From Fear to Freedom', sub: 'Lecture', len: '35:18', from: 120, to: 170 },
-      lisztTalk:{ id: 'FR81vdMCWSI', title: 'Franz Liszt — Life, Music and Influence', sub: 'Music talk', len: '14:54', from: 60, to: 110 },
+      anxiety:  { id: 'u7Fegk_YsOA', title: 'Performance Anxiety in Music — From Fear to Freedom', sub: 'Lecture', len: '35:18', start: 3, from: 120, to: 170 },
+      lisztTalk:{ id: 'FR81vdMCWSI', title: 'Franz Liszt (1811–1886) — Life, Music and Influence', sub: 'Music talk', len: '14:54', start: 8, from: 60, to: 110 },
       dover:    { id: 'fkkXX55iTf8', title: 'Hofmeyr — Dover Beach', sub: 'with Robin Botha, soprano', len: '8:42', from: 60, to: 110 },
       piejesu:  { id: 'cJxYq2T3sgs', title: 'Hofmeyr — Pie Jesu', sub: 'with Robin Botha, soprano', len: '3:01', from: 0, to: 60 },
     },
@@ -127,6 +127,22 @@
   }
 
   /* ---------- lightbox with the full video ---------- */
+  // while the full video plays, the page itself is silent: its films and background players pause
+  let boxOpen = false, paused = [];
+  function quiet(on) {
+    if (on === boxOpen) return;
+    boxOpen = on;
+    if (on) {
+      paused = [...document.querySelectorAll('video, audio')].filter(m => !m.paused);
+      paused.forEach(m => m.pause());
+      document.querySelectorAll('.ml-bg').forEach(el => { try { el._player && el._player.pauseVideo(); } catch (_) {} });
+    } else {
+      paused.forEach(m => m.play().catch(() => {}));
+      paused = [];
+      document.querySelectorAll('.ml-bg').forEach(el => { try { el._player && el._player.playVideo(); } catch (_) {} });
+    }
+    document.dispatchEvent(new CustomEvent('ml:box', { detail: { open: on } }));
+  }
   function open(key) {
     const v = data.videos[key] || { id: key, title: '' };
     let box = document.getElementById('ml-box');
@@ -138,10 +154,11 @@
       box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('ml-x')) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     }
-    box.querySelector('.ml-stage').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    box.querySelector('.ml-stage').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1${v.start ? '&start=' + v.start : ''}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     box.querySelector('.ml-cap').textContent = [v.title, v.len].filter(Boolean).join(' · ');
     box.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
+    quiet(true);
   }
   function close() {
     const box = document.getElementById('ml-box');
@@ -149,6 +166,7 @@
     box.classList.remove('open');
     box.querySelector('.ml-stage').innerHTML = '';
     document.documentElement.style.overflow = '';
+    quiet(false);
   }
 
   // delegated: any [data-play="key"] opens the lightbox
@@ -174,5 +192,5 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  window.ML = { data, bg, open, close, yt };
+  window.ML = { data, bg, open, close, yt, boxOpen: () => boxOpen };
 })();
